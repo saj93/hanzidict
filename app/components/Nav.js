@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import SiteLogo from './SiteLogo';
 import { useRouter, usePathname } from 'next/navigation';
 import UserMenu from './UserMenu';
 import NavSearch from './NavSearch';
@@ -52,9 +53,7 @@ export default function Nav({ hideScript = false }) {
   return (
     <>
       <nav className="nav">
-        <button className="nav-logo" onClick={() => go('/')}>
-          <span className="logo-mark">汉</span>HanziDict
-        </button>
+        <SiteLogo onNavigate={() => setMenuOpen(false)} />
         <div className="nav-search-center"><NavSearch /></div>
         <div className="nav-right">
           {links.map(({ label, path }) => (

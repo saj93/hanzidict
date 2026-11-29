@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import SiteLogo from '@/app/components/SiteLogo';
 import { useRouter } from 'next/navigation';
 import UserMenu from '../../components/UserMenu';
 import PremiumNavBtn from '../../components/PremiumNavBtn';
@@ -98,9 +99,7 @@ export default function TonesPage() {
   return (
     <main>
       <nav className="nav">
-        <button className="nav-logo" onClick={() => router.push('/')}>
-          <span className="logo-mark">汉</span>HanziDict
-        </button>
+        <SiteLogo />
         <div className="nav-search-center"><NavSearch /></div>
         <div className="nav-right">
           <button className="nav-link" onClick={() => router.push('/')}>Dictionary</button>

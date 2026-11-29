@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useState, useEffect } from 'react';
+import SiteLogo from '@/app/components/SiteLogo';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { convertPinyin } from '../../lib/pinyin';
 import { firstGroupedDef } from '../../lib/utils';
@@ -120,9 +121,7 @@ function SearchResults() {
   return (
     <main>
       <nav className="nav">
-        <button className="nav-logo" onClick={() => router.push('/')}>
-          <span className="logo-mark">汉</span>HanziDict
-        </button>
+        <SiteLogo />
         <div className="nav-search-center">
           <NavSearch
             initialQuery={q}

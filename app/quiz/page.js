@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import SiteLogo from '@/app/components/SiteLogo';
 import { useRouter } from 'next/navigation';
 
 // ── Questions ────────────────────────────────────────────────────────────────
@@ -217,9 +218,7 @@ export default function QuizPage() {
       <div className="quiz-root">
         <div className="quiz-progress-track"><div className="quiz-progress-fill" style={{ width: '100%' }} /></div>
         <header className="quiz-header">
-          <button className="quiz-wordmark" onClick={() => router.push('/')}>
-            <span className="logo-mark">汉</span>HanziDict
-          </button>
+          <SiteLogo />
         </header>
         <main className="quiz-results">
           <div className="quiz-results-inner">
@@ -252,9 +251,7 @@ export default function QuizPage() {
     <div className="quiz-root">
       <div className="quiz-progress-track"><div className="quiz-progress-fill" style={{ width: `${progressPct}%` }} /></div>
       <header className="quiz-header">
-        <button className="quiz-wordmark" onClick={() => router.push('/')}>
-          <span className="logo-mark">汉</span>HanziDict
-        </button>
+        <SiteLogo />
       </header>
       <main className="quiz-body">
         <div className={`quiz-card${visible ? ' quiz-card-visible' : ''}`}>

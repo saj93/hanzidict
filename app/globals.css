@@ -58,7 +58,7 @@ body {
   letter-spacing: -0.5px;
   color: var(--fg);
   display: flex; align-items: center; gap: 9px;
-  cursor: pointer; background: none; border: none;
+  text-decoration: none;
 }
 .logo-mark {
   width: 26px; height: 26px;
@@ -1386,7 +1386,7 @@ html.dark .history-footer { background: var(--bg3); }
   .theme-btn { display: flex; }
   /* Hamburger: pull to left side via absolute positioning */
   .hamburger-btn { display: flex; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); }
-  .nav-logo { margin-left: 36px; }
+  .nav > .nav-logo { margin-left: 36px; }
   .mobile-menu { display: flex; }
   /* Word page: show search bar below tabs on mobile */
   .word-mobile-search { display: block; margin-bottom: 10px; }
@@ -3686,12 +3686,6 @@ html.dark .pb-quiz-feedback.wrong { background: #2d0707; color: #f87171; }
   padding: 16px 24px;
   display: flex; align-items: center;
   border-bottom: 1px solid var(--border);
-}
-.quiz-wordmark {
-  font-family: var(--font-display), 'Lora', Georgia, serif;
-  font-size: 18px; font-weight: 500; color: var(--fg);
-  display: flex; align-items: center; gap: 9px;
-  cursor: pointer; background: none; border: none;
 }
 .quiz-body {
   flex: 1; display: flex; justify-content: center; align-items: flex-start;

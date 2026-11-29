@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import SiteLogo from './SiteLogo';
 import { useRouter } from 'next/navigation';
 import SearchDropdown from './SearchDropdown';
 import HistoryDropdown from './HistoryDropdown';
@@ -136,10 +137,7 @@ export default function HomeClient({ chipPool, wordOfDay }: { chipPool: [string,
   return (
     <main>
       <nav className="nav">
-        <button className="nav-logo">
-          <span className="logo-mark">汉</span>
-          HanziDict
-        </button>
+        <SiteLogo />
         <div className="nav-right">
           <button className="nav-link active">Dictionary</button>
           <button className="nav-link" onClick={() => router.push('/hsk')}>HSK</button>

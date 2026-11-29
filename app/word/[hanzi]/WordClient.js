@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import SiteLogo from '@/app/components/SiteLogo';
 import { useRouter, useParams } from 'next/navigation';
 import { convertPinyin, convertPinyinInText } from '../../../lib/pinyin';
 import { isTruePointer, cleanDefinitions, firstDef, cleanDef } from '../../../lib/utils';
@@ -357,9 +358,7 @@ export default function WordPage() {
   const nav = (
     <>
       <nav className="nav">
-        <button className="nav-logo" onClick={() => router.push('/')}>
-          <span className="logo-mark">汉</span>HanziDict
-        </button>
+        <SiteLogo />
         <div className="nav-search-center">
           <NavSearch initialQuery={hanzi} />
         </div>

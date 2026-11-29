@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import SiteLogo from '@/app/components/SiteLogo';
 import { useRouter, useParams, useSearchParams } from 'next/navigation';
 import { convertPinyin } from '../../../lib/pinyin';
 import { firstGroupedDef } from '../../../lib/utils';
@@ -77,9 +78,7 @@ export default function RadicalPage() {
   return (
     <main>
       <nav className="nav">
-        <button className="nav-logo" onClick={() => router.push('/')}>
-          <span className="logo-mark">汉</span>HanziDict
-        </button>
+        <SiteLogo />
         <div className="nav-search-center"><NavSearch /></div>
         <div className="nav-right">
           <button className="nav-link" onClick={() => router.push('/')}>Dictionary</button>
