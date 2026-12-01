@@ -262,5 +262,1061 @@
         "audio": "/audio/tones/fu4-v2.mp3"
       }
     ]
+  },
+  {
+    "syllable": "ji",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "鸡",
+        "pinyin": "jī",
+        "gloss": "chicken",
+        "audio": "/audio/tones/ji1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "急",
+        "pinyin": "jí",
+        "gloss": "urgent",
+        "audio": "/audio/tones/ji2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "几",
+        "pinyin": "jǐ",
+        "gloss": "how many",
+        "audio": "/audio/tones/ji3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "记",
+        "pinyin": "jì",
+        "gloss": "to remember",
+        "audio": "/audio/tones/ji4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "bi",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "逼",
+        "pinyin": "bī",
+        "gloss": "to force",
+        "audio": "/audio/tones/bi1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "鼻",
+        "pinyin": "bí",
+        "gloss": "nose",
+        "audio": "/audio/tones/bi2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "笔",
+        "pinyin": "bǐ",
+        "gloss": "pen",
+        "audio": "/audio/tones/bi3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "币",
+        "pinyin": "bì",
+        "gloss": "currency",
+        "audio": "/audio/tones/bi4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "pi",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "批",
+        "pinyin": "pī",
+        "gloss": "to criticise",
+        "audio": "/audio/tones/pi1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "皮",
+        "pinyin": "pí",
+        "gloss": "skin",
+        "audio": "/audio/tones/pi2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "匹",
+        "pinyin": "pǐ",
+        "gloss": "a measure word",
+        "audio": "/audio/tones/pi3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "屁",
+        "pinyin": "pì",
+        "gloss": "fart",
+        "audio": "/audio/tones/pi4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "mi",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "眯",
+        "pinyin": "mī",
+        "gloss": "to squint",
+        "audio": "/audio/tones/mi1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "迷",
+        "pinyin": "mí",
+        "gloss": "to be lost",
+        "audio": "/audio/tones/mi2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "米",
+        "pinyin": "mǐ",
+        "gloss": "rice",
+        "audio": "/audio/tones/mi3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "密",
+        "pinyin": "mì",
+        "gloss": "dense",
+        "audio": "/audio/tones/mi4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "mo",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "摸",
+        "pinyin": "mō",
+        "gloss": "to touch",
+        "audio": "/audio/tones/mo1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "模",
+        "pinyin": "mó",
+        "gloss": "model",
+        "audio": "/audio/tones/mo2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "抹",
+        "pinyin": "mǒ",
+        "gloss": "to wipe",
+        "audio": "/audio/tones/mo3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "墨",
+        "pinyin": "mò",
+        "gloss": "ink",
+        "audio": "/audio/tones/mo4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "hu",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "呼",
+        "pinyin": "hū",
+        "gloss": "to call out",
+        "audio": "/audio/tones/hu1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "湖",
+        "pinyin": "hú",
+        "gloss": "lake",
+        "audio": "/audio/tones/hu2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "虎",
+        "pinyin": "hǔ",
+        "gloss": "tiger",
+        "audio": "/audio/tones/hu3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "户",
+        "pinyin": "hù",
+        "gloss": "household",
+        "audio": "/audio/tones/hu4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "zhu",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "猪",
+        "pinyin": "zhū",
+        "gloss": "pig",
+        "audio": "/audio/tones/zhu1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "竹",
+        "pinyin": "zhú",
+        "gloss": "bamboo",
+        "audio": "/audio/tones/zhu2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "主",
+        "pinyin": "zhǔ",
+        "gloss": "owner",
+        "audio": "/audio/tones/zhu3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "住",
+        "pinyin": "zhù",
+        "gloss": "to live",
+        "audio": "/audio/tones/zhu4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "chu",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "出",
+        "pinyin": "chū",
+        "gloss": "to go out",
+        "audio": "/audio/tones/chu1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "除",
+        "pinyin": "chú",
+        "gloss": "to remove",
+        "audio": "/audio/tones/chu2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "楚",
+        "pinyin": "chǔ",
+        "gloss": "clear",
+        "audio": "/audio/tones/chu3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "触",
+        "pinyin": "chù",
+        "gloss": "to touch",
+        "audio": "/audio/tones/chu4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "shu",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "书",
+        "pinyin": "shū",
+        "gloss": "book",
+        "audio": "/audio/tones/shu1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "熟",
+        "pinyin": "shú",
+        "gloss": "cooked",
+        "audio": "/audio/tones/shu2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "鼠",
+        "pinyin": "shǔ",
+        "gloss": "mouse",
+        "audio": "/audio/tones/shu3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "树",
+        "pinyin": "shù",
+        "gloss": "tree",
+        "audio": "/audio/tones/shu4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "lu",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "撸",
+        "pinyin": "lū",
+        "gloss": "to roll up",
+        "audio": "/audio/tones/lu1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "炉",
+        "pinyin": "lú",
+        "gloss": "stove",
+        "audio": "/audio/tones/lu2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "鲁",
+        "pinyin": "lǔ",
+        "gloss": "blunt",
+        "audio": "/audio/tones/lu3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "路",
+        "pinyin": "lù",
+        "gloss": "road",
+        "audio": "/audio/tones/lu4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "tu",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "突",
+        "pinyin": "tū",
+        "gloss": "sudden",
+        "audio": "/audio/tones/tu1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "图",
+        "pinyin": "tú",
+        "gloss": "picture",
+        "audio": "/audio/tones/tu2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "土",
+        "pinyin": "tǔ",
+        "gloss": "earth",
+        "audio": "/audio/tones/tu3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "兔",
+        "pinyin": "tù",
+        "gloss": "rabbit",
+        "audio": "/audio/tones/tu4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "pu",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "扑",
+        "pinyin": "pū",
+        "gloss": "to pounce",
+        "audio": "/audio/tones/pu1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "葡",
+        "pinyin": "pú",
+        "gloss": "grape (in 葡萄)",
+        "audio": "/audio/tones/pu2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "普",
+        "pinyin": "pǔ",
+        "gloss": "general",
+        "audio": "/audio/tones/pu3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "瀑",
+        "pinyin": "pù",
+        "gloss": "waterfall",
+        "audio": "/audio/tones/pu4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "du",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "督",
+        "pinyin": "dū",
+        "gloss": "to supervise",
+        "audio": "/audio/tones/du1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "毒",
+        "pinyin": "dú",
+        "gloss": "poison",
+        "audio": "/audio/tones/du2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "堵",
+        "pinyin": "dǔ",
+        "gloss": "to block",
+        "audio": "/audio/tones/du3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "肚",
+        "pinyin": "dù",
+        "gloss": "belly",
+        "audio": "/audio/tones/du4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "zha",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "渣",
+        "pinyin": "zhā",
+        "gloss": "residue",
+        "audio": "/audio/tones/zha1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "闸",
+        "pinyin": "zhá",
+        "gloss": "gate",
+        "audio": "/audio/tones/zha2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "眨",
+        "pinyin": "zhǎ",
+        "gloss": "to blink",
+        "audio": "/audio/tones/zha3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "榨",
+        "pinyin": "zhà",
+        "gloss": "to squeeze",
+        "audio": "/audio/tones/zha4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "zhe",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "遮",
+        "pinyin": "zhē",
+        "gloss": "to cover",
+        "audio": "/audio/tones/zhe1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "哲",
+        "pinyin": "zhé",
+        "gloss": "wise",
+        "audio": "/audio/tones/zhe2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "者",
+        "pinyin": "zhě",
+        "gloss": "person",
+        "audio": "/audio/tones/zhe3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "这",
+        "pinyin": "zhè",
+        "gloss": "this",
+        "audio": "/audio/tones/zhe4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "qi",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "七",
+        "pinyin": "qī",
+        "gloss": "seven",
+        "audio": "/audio/tones/qi1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "齐",
+        "pinyin": "qí",
+        "gloss": "together",
+        "audio": "/audio/tones/qi2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "起",
+        "pinyin": "qǐ",
+        "gloss": "to rise",
+        "audio": "/audio/tones/qi3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "气",
+        "pinyin": "qì",
+        "gloss": "air",
+        "audio": "/audio/tones/qi4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "zhi",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "枝",
+        "pinyin": "zhī",
+        "gloss": "branch",
+        "audio": "/audio/tones/zhi1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "直",
+        "pinyin": "zhí",
+        "gloss": "straight",
+        "audio": "/audio/tones/zhi2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "纸",
+        "pinyin": "zhǐ",
+        "gloss": "paper",
+        "audio": "/audio/tones/zhi3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "志",
+        "pinyin": "zhì",
+        "gloss": "ambition",
+        "audio": "/audio/tones/zhi4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "chi",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "吃",
+        "pinyin": "chī",
+        "gloss": "to eat",
+        "audio": "/audio/tones/chi1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "迟",
+        "pinyin": "chí",
+        "gloss": "late",
+        "audio": "/audio/tones/chi2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "齿",
+        "pinyin": "chǐ",
+        "gloss": "tooth",
+        "audio": "/audio/tones/chi3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "翅",
+        "pinyin": "chì",
+        "gloss": "wing",
+        "audio": "/audio/tones/chi4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "ci",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "疵",
+        "pinyin": "cī",
+        "gloss": "flaw",
+        "audio": "/audio/tones/ci1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "词",
+        "pinyin": "cí",
+        "gloss": "word",
+        "audio": "/audio/tones/ci2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "此",
+        "pinyin": "cǐ",
+        "gloss": "this",
+        "audio": "/audio/tones/ci3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "次",
+        "pinyin": "cì",
+        "gloss": "a time or occurrence",
+        "audio": "/audio/tones/ci4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "ke",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "科",
+        "pinyin": "kē",
+        "gloss": "subject",
+        "audio": "/audio/tones/ke1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "壳",
+        "pinyin": "ké",
+        "gloss": "shell",
+        "audio": "/audio/tones/ke2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "可",
+        "pinyin": "kě",
+        "gloss": "can",
+        "audio": "/audio/tones/ke3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "课",
+        "pinyin": "kè",
+        "gloss": "lesson",
+        "audio": "/audio/tones/ke4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "sui",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "虽",
+        "pinyin": "suī",
+        "gloss": "although",
+        "audio": "/audio/tones/sui1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "随",
+        "pinyin": "suí",
+        "gloss": "to follow",
+        "audio": "/audio/tones/sui2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "髓",
+        "pinyin": "suǐ",
+        "gloss": "marrow",
+        "audio": "/audio/tones/sui3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "岁",
+        "pinyin": "suì",
+        "gloss": "year of age",
+        "audio": "/audio/tones/sui4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "hui",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "灰",
+        "pinyin": "huī",
+        "gloss": "ash",
+        "audio": "/audio/tones/hui1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "回",
+        "pinyin": "huí",
+        "gloss": "to return",
+        "audio": "/audio/tones/hui2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "毁",
+        "pinyin": "huǐ",
+        "gloss": "to destroy",
+        "audio": "/audio/tones/hui3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "会",
+        "pinyin": "huì",
+        "gloss": "meeting",
+        "audio": "/audio/tones/hui4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "bai",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "掰",
+        "pinyin": "bāi",
+        "gloss": "to break apart",
+        "audio": "/audio/tones/bai1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "白",
+        "pinyin": "bái",
+        "gloss": "white",
+        "audio": "/audio/tones/bai2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "百",
+        "pinyin": "bǎi",
+        "gloss": "hundred",
+        "audio": "/audio/tones/bai3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "败",
+        "pinyin": "bài",
+        "gloss": "to be defeated",
+        "audio": "/audio/tones/bai4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "bao",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "包",
+        "pinyin": "bāo",
+        "gloss": "bag",
+        "audio": "/audio/tones/bao1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "雹",
+        "pinyin": "báo",
+        "gloss": "hail",
+        "audio": "/audio/tones/bao2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "宝",
+        "pinyin": "bǎo",
+        "gloss": "treasure",
+        "audio": "/audio/tones/bao3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "抱",
+        "pinyin": "bào",
+        "gloss": "to hug",
+        "audio": "/audio/tones/bao4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "tao",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "涛",
+        "pinyin": "tāo",
+        "gloss": "waves",
+        "audio": "/audio/tones/tao1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "桃",
+        "pinyin": "táo",
+        "gloss": "peach",
+        "audio": "/audio/tones/tao2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "讨",
+        "pinyin": "tǎo",
+        "gloss": "to ask for",
+        "audio": "/audio/tones/tao3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "套",
+        "pinyin": "tào",
+        "gloss": "set",
+        "audio": "/audio/tones/tao4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "pao",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "抛",
+        "pinyin": "pāo",
+        "gloss": "to throw",
+        "audio": "/audio/tones/pao1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "袍",
+        "pinyin": "páo",
+        "gloss": "robe",
+        "audio": "/audio/tones/pao2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "跑",
+        "pinyin": "pǎo",
+        "gloss": "to run",
+        "audio": "/audio/tones/pao3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "泡",
+        "pinyin": "pào",
+        "gloss": "bubble",
+        "audio": "/audio/tones/pao4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "mao",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "猫",
+        "pinyin": "māo",
+        "gloss": "cat",
+        "audio": "/audio/tones/mao1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "毛",
+        "pinyin": "máo",
+        "gloss": "hair",
+        "audio": "/audio/tones/mao2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "卯",
+        "pinyin": "mǎo",
+        "gloss": "the fourth earthly branch",
+        "audio": "/audio/tones/mao3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "帽",
+        "pinyin": "mào",
+        "gloss": "hat",
+        "audio": "/audio/tones/mao4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "you",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "优",
+        "pinyin": "yōu",
+        "gloss": "excellent",
+        "audio": "/audio/tones/you1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "油",
+        "pinyin": "yóu",
+        "gloss": "oil",
+        "audio": "/audio/tones/you2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "友",
+        "pinyin": "yǒu",
+        "gloss": "friend",
+        "audio": "/audio/tones/you3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "右",
+        "pinyin": "yòu",
+        "gloss": "right",
+        "audio": "/audio/tones/you4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "yao",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "腰",
+        "pinyin": "yāo",
+        "gloss": "waist",
+        "audio": "/audio/tones/yao1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "摇",
+        "pinyin": "yáo",
+        "gloss": "to shake",
+        "audio": "/audio/tones/yao2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "咬",
+        "pinyin": "yǎo",
+        "gloss": "to bite",
+        "audio": "/audio/tones/yao3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "药",
+        "pinyin": "yào",
+        "gloss": "medicine",
+        "audio": "/audio/tones/yao4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "ye",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "椰",
+        "pinyin": "yē",
+        "gloss": "coconut",
+        "audio": "/audio/tones/ye1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "爷",
+        "pinyin": "yé",
+        "gloss": "grandfather",
+        "audio": "/audio/tones/ye2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "野",
+        "pinyin": "yě",
+        "gloss": "wild",
+        "audio": "/audio/tones/ye3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "夜",
+        "pinyin": "yè",
+        "gloss": "night",
+        "audio": "/audio/tones/ye4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "ya",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "鸭",
+        "pinyin": "yā",
+        "gloss": "duck",
+        "audio": "/audio/tones/ya1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "牙",
+        "pinyin": "yá",
+        "gloss": "tooth",
+        "audio": "/audio/tones/ya2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "雅",
+        "pinyin": "yǎ",
+        "gloss": "elegant",
+        "audio": "/audio/tones/ya3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "亚",
+        "pinyin": "yà",
+        "gloss": "second",
+        "audio": "/audio/tones/ya4-v2.mp3"
+      }
+    ]
+  },
+  {
+    "syllable": "wu",
+    "tones": [
+      {
+        "tone": 1,
+        "hanzi": "屋",
+        "pinyin": "wū",
+        "gloss": "house",
+        "audio": "/audio/tones/wu1-v2.mp3"
+      },
+      {
+        "tone": 2,
+        "hanzi": "无",
+        "pinyin": "wú",
+        "gloss": "without",
+        "audio": "/audio/tones/wu2-v2.mp3"
+      },
+      {
+        "tone": 3,
+        "hanzi": "五",
+        "pinyin": "wǔ",
+        "gloss": "five",
+        "audio": "/audio/tones/wu3-v2.mp3"
+      },
+      {
+        "tone": 4,
+        "hanzi": "物",
+        "pinyin": "wù",
+        "gloss": "thing",
+        "audio": "/audio/tones/wu4-v2.mp3"
+      }
+    ]
   }
 ]

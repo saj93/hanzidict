@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Nav from '../../components/Nav';
-import { drawTone, getToneVariants, toneAccuracy, playToneSequence, TONES } from '../../../lib/tonePractice';
+import { createToneDeck, getToneVariants, toneAccuracy, playToneSequence, TONES, TONE_CLIP_COUNT } from '../../../lib/tonePractice';
 import './tones.css';
 
 function prepareAudio(pool, clip) {
@@ -29,6 +29,7 @@ export default function TonePractice() {
   const audioRef = useRef(null);
   const audioPool = useRef(new Map());
   const upcoming = useRef(null);
+  const deck = useRef(null);
   const controllerRef = useRef(null);
   const nextTimer = useRef(null);
   const locked = useRef(false);
@@ -37,8 +38,9 @@ export default function TonePractice() {
   useEffect(() => {
     const pool = audioPool.current;
     const frame = requestAnimationFrame(() => {
-      const first = drawTone();
-      upcoming.current = drawTone(first.audio);
+      deck.current = createToneDeck();
+      const first = deck.current.next();
+      upcoming.current = deck.current.next();
       // Keep one playback element unlocked by the first user gesture on iOS.
       audioRef.current = new Audio(first.audio);
       audioRef.current.preload = 'auto';
@@ -90,8 +92,9 @@ export default function TonePractice() {
   function advance(reset = false) {
     clearTimeout(nextTimer.current);
     stop(); locked.current = false;
-    const next = upcoming.current ?? drawTone(question?.audio);
-    upcoming.current = drawTone(next.audio);
+    deck.current ??= createToneDeck();
+    const next = upcoming.current ?? deck.current.next();
+    upcoming.current = deck.current.next();
     prepareAudio(audioPool.current, next);
     prepareAudio(audioPool.current, upcoming.current);
     setQuestion(next); setHeard(false); setError(''); setTransitioning(false);
@@ -130,7 +133,7 @@ export default function TonePractice() {
           {comparing && <div className="tone-compare" aria-label="Compare the four tones">{getToneVariants(feedback.question.syllable).map(c => <button key={c.tone} disabled={playing || transitioning} onClick={() => play(c, false)} aria-label={`Hear ${c.pinyin}, tone ${c.tone}`}>{c.pinyin} <span aria-hidden="true">▷</span></button>)}</div>}
         </> : !error && <p className="tone-waiting">The character, pinyin and meaning appear after your answer.</p>}
       </div>
-      <p className="tone-footnote">Isolated dictionary tones · Synthetic Mandarin audio</p>
+      <p className="tone-footnote">{TONE_CLIP_COUNT} sounds · Dictionary tones · Synthetic audio</p>
     </section>
   </main>;
 }
