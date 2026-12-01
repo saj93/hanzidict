@@ -28,14 +28,21 @@ export async function POST(request) {
   }
 
   // Reuse existing Stripe customer if we have one
-  const { data: existing } = await supabase
+  const { data: existing, error: lookupError } = await supabase
     .from('subscriptions')
-    .select('stripe_customer_id')
+    .select('stripe_customer_id, stripe_subscription_id')
     .eq('user_id', user.id)
-    .single();
+    .maybeSingle();
+  if (lookupError) return Response.json({ error: 'Could not verify your subscription. Please try again.' }, { status: 503 });
 
   let customerId = existing?.stripe_customer_id;
   try {
+    if (existing?.stripe_subscription_id) {
+      const current = await stripe.subscriptions.retrieve(existing.stripe_subscription_id);
+      if (!['canceled', 'incomplete_expired'].includes(current.status)) {
+        return Response.json({ error: 'You already have a subscription. Manage it from your account.', code: 'SUBSCRIPTION_EXISTS' }, { status: 409 });
+      }
+    }
     if (!customerId) {
       const customer = await stripe.customers.create({
         email: user.email,
@@ -50,13 +57,14 @@ export async function POST(request) {
       line_items: [{ price: priceId, quantity: 1 }],
       client_reference_id: user.id,
       metadata: { plan },
+      subscription_data: { metadata: { plan, supabase_user_id: user.id } },
       success_url: `${process.env.NEXT_PUBLIC_APP_URL}/profile?upgraded=true`,
       cancel_url:  `${process.env.NEXT_PUBLIC_APP_URL}/pricing`,
     });
 
     return Response.json({ url: session.url });
-  } catch (err) {
-    console.error('[checkout] Stripe error:', err.message);
-    return Response.json({ error: err.message }, { status: 500 });
+  } catch {
+    console.error('[checkout] unavailable');
+    return Response.json({ error: 'Checkout is temporarily unavailable. Please try again.' }, { status: 503 });
   }
 }

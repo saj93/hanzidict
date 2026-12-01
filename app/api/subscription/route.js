@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { hasPremiumAccess } from '../../../lib/subscriptionAccess.js';
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
 
@@ -38,6 +39,6 @@ export async function GET(request) {
     return respond({ isPremium: false });
   }
 
-  const isPremium = data.status !== 'cancelled' && new Date(data.premium_until) > new Date();
+  const isPremium = hasPremiumAccess(data);
   return respond({ isPremium, plan: data.plan, premiumUntil: data.premium_until, status: data.status });
 }

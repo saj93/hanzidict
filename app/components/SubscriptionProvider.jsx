@@ -11,7 +11,7 @@ const REFRESH_INTERVAL = 60 * 1000;
 function subscriptionData(data) {
   if (typeof data?.isPremium !== 'boolean') throw new Error('Invalid subscription response');
   return {
-    isPremium: data.isPremium && data.status !== 'cancelled'
+    isPremium: data.isPremium && ['active', 'trialing'].includes(data.status)
       && !!data.premiumUntil && new Date(data.premiumUntil).getTime() > Date.now(),
     plan: typeof data.plan === 'string' ? data.plan : null,
     premiumUntil: typeof data.premiumUntil === 'string' ? data.premiumUntil : null,

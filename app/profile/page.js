@@ -199,10 +199,10 @@ export default function ProfilePage() {
               <div className="prof-sub-content">
                 <div className="prof-sub-row">
                   <span className="prof-sub-badge prof-sub-badge--active">Premium</span>
-                  <span className="prof-sub-plan">{plan === 'yearly' ? 'Annual plan' : 'Monthly plan'}</span>
+                  <span className="prof-sub-plan">{plan === 'annual' ? 'Annual plan' : 'Monthly plan'}</span>
                 </div>
                 {renewalLabel && (
-                  <div className="prof-sub-renews">Renews {renewalLabel}</div>
+                  <div className="prof-sub-renews">Premium access through {renewalLabel}</div>
                 )}
                 <button
                   className="prof-portal-btn"
@@ -211,7 +211,6 @@ export default function ProfilePage() {
                 >
                   {portalLoading ? 'Loading…' : 'Manage subscription →'}
                 </button>
-                {portalError && <div className="prof-portal-error">{portalError}</div>}
               </div>
             ) : subStatus === 'cancelled' ? (
               <div className="prof-sub-content">
@@ -225,12 +224,18 @@ export default function ProfilePage() {
               </div>
             ) : (
               <div className="prof-sub-content">
-                <div className="prof-sub-free">You&apos;re on the free plan.</div>
-                <button className="up-save-btn" onClick={() => router.push('/pricing')}>
+                <div className="prof-sub-free">{plan ? 'Premium is not active. Manage billing below to check your subscription.' : <>You&apos;re on the free plan.</>}</div>
+                {!plan && <button className="up-save-btn" onClick={() => router.push('/pricing')}>
                   Upgrade to Premium →
-                </button>
+                </button>}
               </div>
             )}
+            {!isPremium && plan && (
+              <button className="prof-portal-btn" onClick={openPortal} disabled={portalLoading}>
+                {portalLoading ? 'Loading…' : 'Manage billing →'}
+              </button>
+            )}
+            {portalError && <div className="prof-portal-error">{portalError}</div>}
           </div>
         )}
 

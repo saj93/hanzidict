@@ -49,7 +49,7 @@ test('A missing subscription is a valid non-premium account', async () => {
 });
 
 test('Expired and cancelled subscriptions never grant premium', async () => {
-  for (const change of [{ premium_until: '2000-01-01T00:00:00Z' }, { status: 'cancelled' }]) {
+  for (const change of [{ premium_until: '2000-01-01T00:00:00Z' }, ...['cancelled', 'canceled', 'unpaid', 'incomplete', 'incomplete_expired', 'past_due', 'paused'].map(status => ({ status }))]) {
     const original = dbReply.data;
     dbReply = { data: { ...original, ...change }, error: null };
     assert.equal((await (await GET(request())).json()).isPremium, false);
