@@ -17,7 +17,7 @@ export async function GET(request) {
   const key = process.env.AZURE_TTS_KEY;
   if (!key) return NextResponse.json({ error: 'TTS not configured' }, { status: 503 });
 
-  const ssml = `<speak version='1.0' xml:lang='zh-CN'><voice xml:lang='zh-CN' name='zh-CN-XiaoyiNeural'>${escapeXml(text)}</voice></speak>`;
+  const ssml = `<speak version='1.0' xml:lang='zh-CN'><voice xml:lang='zh-CN' name='zh-CN-XiaoyiNeural'><prosody pitch='-3st' rate='-18%'>${escapeXml(text)}</prosody></voice></speak>`;
 
   const response = await fetch(
     'https://eastus.tts.speech.microsoft.com/cognitiveservices/v1',

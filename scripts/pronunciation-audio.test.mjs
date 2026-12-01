@@ -20,7 +20,7 @@ test('native recording depends on the selected reading of a polyphonic character
 test('phrase rhythm and sandhi stay with the contextual voice', () => {
   const phrase = '你好';
   assert.deepEqual(getPronunciationAudio(phrase, 'ni3 hao3'), {
-    type: 'synthesis', url: '/api/tts?v=2&text=' + encodeURIComponent(phrase),
+    type: 'synthesis', url: '/api/tts?v=3&text=' + encodeURIComponent(phrase),
   });
   assert.equal(getPronunciationAudio('马').type, 'synthesis');
   assert.equal(getPronunciationAudio('  '), null);
