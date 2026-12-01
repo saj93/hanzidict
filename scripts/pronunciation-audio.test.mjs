@@ -16,13 +16,13 @@ test('native recording depends on the selected reading of a polyphonic character
   assert.equal(getPronunciationAudio('地', 'de5').type, 'service');
   assert.equal(getPronunciationAudio('地', 'di4').type, 'service');
   assert.equal(getPronunciationAudio('薄', 'bao2').url, '/audio/tones/native/cmn-bao2.mp3');
-  assert.equal(getPronunciationAudio('薄', 'bo2').url, '/api/tts?v=7&text=%E8%96%84&pinyin=bo2');
+  assert.equal(getPronunciationAudio('薄', 'bo2').url, '/api/tts?v=8&text=%E8%96%84&pinyin=bo2');
   assert.match(getNativePronunciationUrl('薄', 'bo2'), /syllabs\/cmn-bo2\.mp3$/);
   assert.equal(getNativePronunciationUrl('地', 'de5'), null);
 });
 
 test('isolated readings outside Tone Practice use a matching human syllable recording', () => {
-  assert.equal(getPronunciationAudio('黑', 'hei1').url, '/api/tts?v=7&text=%E9%BB%91&pinyin=hei1');
+  assert.equal(getPronunciationAudio('黑', 'hei1').url, '/api/tts?v=8&text=%E9%BB%91&pinyin=hei1');
   assert.match(getNativePronunciationUrl('黑', 'hei1'), /syllabs\/cmn-hei1\.mp3$/);
   assert.equal(getNativePronunciationUrl('黑', 'hēi'), getNativePronunciationUrl('黑', 'hei1'));
   assert.match(getNativePronunciationUrl('女', 'nu:3'), /syllabs\/cmn-nv3\.mp3$/);
@@ -33,7 +33,7 @@ test('isolated readings outside Tone Practice use a matching human syllable reco
 test('multi-character words pass the displayed reading to the contextual audio service', () => {
   const phrase = '你好';
   assert.deepEqual(getPronunciationAudio(phrase, 'ni3 hao3'), {
-    type: 'service', url: '/api/tts?v=7&text=' + encodeURIComponent(phrase) + '&pinyin=ni3+hao3',
+    type: 'service', url: '/api/tts?v=8&text=' + encodeURIComponent(phrase) + '&pinyin=ni3+hao3',
   });
   assert.equal(getPronunciationAudio('马').type, 'service');
   assert.equal(getPronunciationAudio('  '), null);
@@ -44,7 +44,8 @@ test('daily rotation prefers matching recordings and deduplicates entries', () =
   const wrongReading = { simplified: '黑暗', pinyin: 'hei3 an4' };
   const recorded = { simplified: '黑暗', pinyin: 'hei1 an4' };
   const another = { simplified: '谢谢', pinyin: 'xie4 xie5' };
-  const pool = [unrecorded, wrongReading, recorded, another, recorded];
+  const incomplete = { simplified: '不知不觉', pinyin: 'bu4 zhi1 bu4 jue2' };
+  const pool = [unrecorded, wrongReading, recorded, another, recorded, incomplete];
   assert.equal(pickDailyEntry(pool, 2), recorded);
   assert.equal(pickDailyEntry(pool, 3), another);
   assert.equal(pickDailyEntry([unrecorded], 31), unrecorded);
@@ -70,16 +71,26 @@ test('pronunciation endpoint serves recordings and never falls back to another s
   fetchRecording.mock.mockImplementation(async () => new Response(null, { status: 503 }));
   assert.equal((await getPronunciation(request('黑暗', 'hei1 an4'))).status, 502);
   assert.equal(fetchRecording.mock.callCount(), 2);
+
+  const greeting = await getPronunciation(request('你好！', 'nǐhǎo!'));
+  assert.equal(greeting.status, 307);
+  assert.equal(greeting.headers.get('Location'), 'https://hanzidict.test/audio/words/cmn-ni3-hao3.wav');
+  assert.equal(readFileSync(new URL('../public/audio/words/cmn-ni3-hao3.wav', import.meta.url)).toString('ascii', 0, 4), 'RIFF');
+  assert.equal(fetchRecording.mock.callCount(), 2);
 });
 
 test('native word recordings require a matching reading and reject ambiguous or missing entries', () => {
   assert.match(getNativePronunciationUrl('黑暗', 'hei1 an4'), /hsk\/cmn-%E9%BB%91%E6%9A%97\.mp3$/);
   assert.equal(getNativePronunciationUrl('黑暗', 'hēi àn'), getNativePronunciationUrl('黑暗', 'hei1 an4'));
+  assert.equal(getNativePronunciationUrl('黑暗', 'hēi’àn'), getNativePronunciationUrl('黑暗', 'hei1an4'));
   assert.equal(getNativePronunciationUrl('谢谢', 'xiè xie'), getNativePronunciationUrl('谢谢', 'xie4 xie5'));
+  assert.equal(getNativePronunciationUrl('谢谢', 'xièxie'), getNativePronunciationUrl('谢谢', 'xie4xie0'));
   assert.ok(getNativePronunciationUrl('谢谢', 'xiè xie'));
+  assert.equal(getNativePronunciationUrl('黑暗', 'hěiàn'), null);
   assert.equal(getNativePronunciationUrl('黑暗', 'hei3 an4'), null);
   assert.equal(getNativePronunciationUrl('黑暗', null), null);
-  assert.equal(getNativePronunciationUrl('你好', 'ni3 hao3'), null);
+  assert.equal(getNativePronunciationUrl('你好', 'ni3 hao3'), '/audio/words/cmn-ni3-hao3.wav');
+  assert.equal(getNativePronunciationUrl('不知不觉', 'bu4 zhi1 bu4 jue2'), null);
   assert.equal(getNativePronunciationUrl('重重', 'chong2 chong2'), null);
 });
 

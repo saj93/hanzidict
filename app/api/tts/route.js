@@ -7,6 +7,7 @@ export async function GET(request) {
 
   const recordingUrl = getNativePronunciationUrl(text, searchParams.get('pinyin'));
   if (!recordingUrl) return Response.json({ error: 'No human recording for this reading' }, { status: 404 });
+  if (recordingUrl.startsWith('/')) return Response.redirect(new URL(recordingUrl, request.url), 307);
 
   try {
     const recording = await fetch(recordingUrl, { signal: AbortSignal.timeout(3500) });

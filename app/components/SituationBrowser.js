@@ -117,7 +117,7 @@ function PhraseRow({
       )}
 
       <div className="pb-phrase-audio">
-        {!isEditing && <AudioButton text={displayHanzi} pinyin={display.pinyin} />}
+        {!isEditing && <AudioButton text={display.hanzi} pinyin={display.pinyin} />}
         {isAdmin && !isEditing && (
           <button
             className="pb-phrase-edit-btn"

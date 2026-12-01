@@ -230,7 +230,7 @@ export default function TonesPage() {
               <div className="sandhi-hanzi">你好</div>
               <div className="sandhi-pinyin" style={{ color: TONE_COLORS[2] }}>ní hǎo</div>
               <div className="sandhi-note">First syllable rises to second tone</div>
-              <AudioButton text="你好" />
+              <AudioButton text="你好" pinyin="ni3 hao3" />
             </div>
           </div>
 
