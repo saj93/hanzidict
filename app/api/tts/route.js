@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getNativeWordAudioUrl } from '../../../lib/nativeWordAudio.js';
+import { getNativePronunciationUrl } from '../../../lib/nativePronunciation.js';
 
 function escapeXml(str) {
   return str
@@ -15,7 +15,7 @@ export async function GET(request) {
   const text = (searchParams.get('text') || '').trim();
   if (!text) return NextResponse.json({ error: 'Missing text' }, { status: 400 });
 
-  const recordingUrl = getNativeWordAudioUrl(text, searchParams.get('pinyin'));
+  const recordingUrl = getNativePronunciationUrl(text, searchParams.get('pinyin'));
   if (recordingUrl) {
     try {
       const recording = await fetch(recordingUrl, { signal: AbortSignal.timeout(3500) });

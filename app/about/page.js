@@ -93,6 +93,9 @@ export default function AboutPage() {
             <li>
               <strong>Word audio</strong> — recordings by Yue Tan (© 2009), from the Shtooka Project via <a href="https://github.com/hugolpz/audio-cmn/tree/f759a0f18f27690742957619e1248ed91e9b3f2c/64k/hsk">audio-cmn</a>, under <a href="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA 3.0 US</a>. HanziDict serves the collection’s MP3s as published. The matching pinyin index uses CC-CEDICT data under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
             </li>
+            <li>
+              <strong>Character audio</strong> — Mandarin syllables recorded by Chen Wang, from <a href="https://github.com/hugolpz/audio-cmn/tree/f759a0f18f27690742957619e1248ed91e9b3f2c/64k/syllabs">audio-cmn</a>. Copyright © 2013 Wang Chen, Hugo Lopez, and Nicolas Vion. The original MP3s are served under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+            </li>
           </ul>
         </section>
 
