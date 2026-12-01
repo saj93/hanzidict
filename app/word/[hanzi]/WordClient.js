@@ -61,6 +61,7 @@ export default function WordPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [related, setRelated] = useState([]);
   const [relatedStatus, setRelatedStatus] = useState('loading');
+  const retryRelated = useRef(null);
   const [decomp, setDecomp] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -239,9 +240,15 @@ export default function WordPage() {
         }
 
         // Related words
-        wordDetailsCache.load('related', primary.simplified, { refresh: cacheBypassed })
-          .then(rows => { if (active) { setRelated(rows); setRelatedStatus('ready'); } })
-          .catch(() => { if (active) setRelatedStatus('error'); });
+        function requestRelated(refresh) {
+          if (!active) return;
+          setRelatedStatus('loading');
+          wordDetailsCache.load('related', primary.simplified, { refresh })
+            .then(rows => { if (active) { setRelated(rows); setRelatedStatus('ready'); } })
+            .catch(() => { if (active) setRelatedStatus('error'); });
+        }
+        retryRelated.current = () => requestRelated(true);
+        requestRelated(cacheBypassed);
 
         // Example sentences
         wordDetailsCache.load('examples', primary.simplified, { refresh: cacheBypassed })
@@ -268,7 +275,7 @@ export default function WordPage() {
         setWordLoadMetrics({ pending: false, cacheHit, cacheBypassed, failed: true, loadMs: performance.now() - startedAt });
         setLoadError(error.message); setLoading(false);
       } });
-    return () => { active = false; background.abort(); };
+    return () => { active = false; retryRelated.current = null; background.abort(); };
   }, [hanzi, loadAttempt, router, markPublicWordReady]);
 
 
@@ -1126,6 +1133,9 @@ export default function WordPage() {
               related.length === 0
                 ? <div style={{ fontSize: 13, color: 'var(--fg3)', padding: '4px 0' }}>
                     {relatedStatus === 'loading' ? 'Loading…' : relatedStatus === 'error' ? 'Related words couldn’t be loaded.' : 'No related words found.'}
+                    {relatedStatus === 'error' && <div>
+                      <button type="button" className="sbtn" style={{ marginTop: 8 }} aria-label="Retry related words" onClick={() => retryRelated.current?.()}>Try again</button>
+                    </div>}
                   </div>
                 : related.map((r, i) => (
                   <button key={i} className="related-row"

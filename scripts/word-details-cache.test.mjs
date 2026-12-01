@@ -80,3 +80,43 @@ test('Broken storage does not block details; timed-out requests can be retried',
   await assert.rejects(cache.load('related', '你'));
   await assert.rejects(cache.load('related', '你'));
 });
+
+test('A transient related-word failure retries once and caches the recovered results', async () => {
+  let calls = 0;
+  const rows = [{ simplified: '课本' }];
+  const cache = createWordDetailsCache({ storage: () => null, wait: async () => {}, fetcher: async () => {
+    calls++; return calls === 1 ? new Response('', { status: 503 }) : response(rows);
+  } });
+  assert.deepEqual(await cache.load('related', '课'), rows);
+  assert.deepEqual(await cache.load('related', '课'), rows); assert.equal(calls, 2);
+});
+
+test('Network errors retry once, persistent errors stop and are not cached', async () => {
+  let calls = 0, healthy = false;
+  const cache = createWordDetailsCache({ storage: () => null, wait: async () => {}, fetcher: async () => {
+    calls++; if (!healthy) throw new TypeError('Network down'); return response([]);
+  } });
+  await assert.rejects(cache.load('related', '课')); assert.equal(calls, 2);
+  healthy = true; assert.deepEqual(await cache.load('related', '课'), []); assert.equal(calls, 3);
+});
+
+test('Rate limits, access blocks, malformed data and Retry-After responses are not retried', async () => {
+  for (const reply of [new Response('', { status: 429 }), new Response('', { status: 403 }), response(null), new Response('', { status: 503, headers: { 'Retry-After': '60' } })]) {
+    let calls = 0;
+    const cache = createWordDetailsCache({ storage: () => null, fetcher: async () => { calls++; return reply; } });
+    await assert.rejects(cache.load('related', '课')); assert.equal(calls, 1);
+  }
+});
+
+test('The original time budget also bounds an automatic retry', async ({ mock }) => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  let calls = 0;
+  const cache = createWordDetailsCache({ storage: () => null, wait: async () => {}, fetcher: async (url, { signal }) => {
+    calls++; if (calls === 1) return new Response('', { status: 503 });
+    return new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }));
+  } });
+  const pending = cache.load('related', '课');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(calls, 2); mock.timers.tick(30000);
+  await assert.rejects(pending); assert.equal(calls, 2);
+});

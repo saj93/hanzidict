@@ -12,6 +12,7 @@ mock.module('@supabase/supabase-js', {
       rpc() { return Promise.resolve(responses.shift()); },
       from() {
         const response = responses.shift();
+        let querySignal;
         assert.ok(response, 'Unexpected database request');
         const query = {
           select() { return this; },
@@ -25,8 +26,8 @@ mock.module('@supabase/supabase-js', {
           eq() { return this; },
           range() { return this; },
           limit() { return this; },
-          abortSignal(signal) { signals.push(signal); return this; },
-          then(resolve, reject) { return Promise.resolve(response).then(resolve, reject); },
+          abortSignal(signal) { signals.push(signal); querySignal = signal; return this; },
+          then(resolve, reject) { return Promise.resolve(typeof response === 'function' ? response(querySignal) : response).then(resolve, reject); },
         };
         return query;
       },
@@ -70,6 +71,29 @@ test('Related words prefer distinct HSK entries, with no full-table random RPC',
   assert.equal(result.length, 5); assert.equal(new Set(result.map(e => e.simplified)).size, 5);
   assert.ok(result.every(e => candidates.includes(e)));
   assert.equal(responses.length, 0, 'Enough HSK matches must not launch another query');
+});
+
+test('Related words arriving after six seconds are not cut off by the old server deadline', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  t.mock.method(AbortSignal, 'timeout', ms => {
+    const controller = new AbortController(); setTimeout(() => controller.abort(), ms); return controller.signal;
+  });
+  const rows = Array.from({ length: 5 }, (_, i) => ({ ...entry, simplified: `课${i}` }));
+  responses = [signal => new Promise(resolve => {
+    signal.addEventListener('abort', () => resolve({ data: null, error: timeout }), { once: true });
+    setTimeout(() => resolve({ data: rows, error: null }), 6000);
+  })];
+  const pending = getRelated('课文');
+  await new Promise(resolve => setImmediate(resolve));
+  t.mock.timers.tick(6000);
+  assert.equal((await pending).length, 5);
+});
+
+test('HSK lookup and non-HSK fallback share a single deadline', async () => {
+  signals = [];
+  responses = [{ data: [entry], error: null }, { data: [], error: null }];
+  await getRelated('课');
+  assert.equal(signals.length, 2); assert.equal(signals[0], signals[1]);
 });
 
 test('Related fallback keeps available HSK matches and fills only missing slots', async () => {
