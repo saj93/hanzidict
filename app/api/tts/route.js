@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getNativeWordAudioUrl } from '../../../lib/nativeWordAudio.js';
 
 function escapeXml(str) {
   return str
@@ -13,6 +14,25 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const text = (searchParams.get('text') || '').trim();
   if (!text) return NextResponse.json({ error: 'Missing text' }, { status: 400 });
+
+  const recordingUrl = getNativeWordAudioUrl(text, searchParams.get('pinyin'));
+  if (recordingUrl) {
+    try {
+      const recording = await fetch(recordingUrl, { signal: AbortSignal.timeout(3500) });
+      if (recording.ok && recording.headers.get('content-type')?.startsWith('audio/mpeg')) {
+        return new Response(await recording.arrayBuffer(), {
+          headers: {
+            'Content-Type': 'audio/mpeg',
+            'Cache-Control': 'public, max-age=86400',
+            'X-Pronunciation-Source': 'recorded',
+          },
+        });
+      }
+      await recording.body?.cancel();
+    } catch {
+      // Keep pronunciation available if the recording host is temporarily down.
+    }
+  }
 
   const key = process.env.AZURE_TTS_KEY;
   if (!key) return NextResponse.json({ error: 'TTS not configured' }, { status: 503 });
@@ -40,7 +60,8 @@ export async function GET(request) {
   return new Response(audioBuffer, {
     headers: {
       'Content-Type': 'audio/mpeg',
-      'Cache-Control': 'public, max-age=86400',
+      'Cache-Control': recordingUrl ? 'no-store' : 'public, max-age=86400',
+      'X-Pronunciation-Source': 'synthesized',
     },
   });
 }
