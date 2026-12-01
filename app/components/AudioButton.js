@@ -8,7 +8,8 @@ async function getAudioUrl(source) {
   if (source.type === 'recording') return source.url;
   if (audioCache.has(source.url)) return audioCache.get(source.url);
   const response = await fetch(source.url);
-  if (!response.ok) throw new Error('TTS failed');
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('Recording unavailable');
   const blob = await response.blob();
   const url = URL.createObjectURL(blob);
   audioCache.set(source.url, url);
@@ -31,14 +32,21 @@ const SpinnerIcon = () => (
 export default function AudioButton({ text, pinyin }) {
   const [loading, setLoading] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [unavailableUrl, setUnavailableUrl] = useState(null);
+  const source = getPronunciationAudio(text, pinyin);
+  const unavailable = !!source && unavailableUrl === source.url;
+  const label = unavailable ? 'No human recording available' : 'Hear pronunciation';
 
   async function play() {
-    if (loading || playing || !text) return;
-    const source = getPronunciationAudio(text, pinyin);
-    if (!source) return;
+    if (loading || playing || unavailable || !source) return;
     setLoading(true);
     try {
       const url = await getAudioUrl(source);
+      if (!url) {
+        setUnavailableUrl(source.url);
+        setLoading(false);
+        return;
+      }
       const audio = new Audio(url);
       audio.onended = () => setPlaying(false);
       audio.onerror = () => setPlaying(false);
@@ -55,11 +63,11 @@ export default function AudioButton({ text, pinyin }) {
     <button
       className={`speak-btn${loading ? ' loading' : playing ? ' speaking' : ''}`}
       onClick={play}
-      disabled={loading}
-      title="Hear pronunciation"
-      aria-label="Hear pronunciation"
+      disabled={loading || unavailable}
+      title={label}
+      aria-label={label}
     >
-      {loading ? <SpinnerIcon /> : <SpeakerIcon />}
+      {unavailable ? '—' : loading ? <SpinnerIcon /> : <SpeakerIcon />}
     </button>
   );
 }
