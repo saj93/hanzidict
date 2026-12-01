@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import SiteLogo from '@/app/components/SiteLogo';
 import { useRouter } from 'next/navigation';
 import UserMenu from '../../components/UserMenu';
@@ -307,6 +308,9 @@ export default function TonesPage() {
             In other words, the tones aren't arbitrary: they're the descendants of sounds that were once
             there. Cantonese preserves 6–9 tones for the same reason — it retained more of those original
             final consonants in a different form.
+          </p>
+          <p>
+            Ready to train your ear? <Link href="/learn/tones">Try our free tone practice</Link>.
           </p>
 
         </div>
