@@ -838,7 +838,7 @@ export default function WordPage() {
               {posLine && <div className="pos-line">{posLine}</div>}
               <div className="hanzi-badges-row">
                 <span className="badge green">{isTraditional ? 'Traditional' : 'Simplified'}</span>
-                <AudioButton text={primary?.simplified || hanzi} />
+                <AudioButton text={primary?.simplified || hanzi} pinyin={primary?.pinyin} />
                 <AddToListButton simplified={primary?.simplified || hanzi} />
                 {isAdmin && <button className="card-dl-btn" onClick={downloadCard} disabled={cardLoading} title="Download card">{cardLoading ? '…' : '↓ Card'}</button>}
                 {isAdmin && <button className="card-dl-btn" onClick={setWordOfDay} disabled={wodStatus === 'saving'} title="Set as Word of Day">{wodStatus === 'saving' ? '…' : wodStatus === 'done' ? '✓ Set!' : wodStatus === 'error' ? '✗ Error' : '📅 WoD'}</button>}
@@ -851,7 +851,7 @@ export default function WordPage() {
               <div className="hanzi-meta">
                 <div className="pinyin-row">
                   <div className="pinyin-line">{pinyin}</div>
-                  <AudioButton text={primary?.simplified || hanzi} />
+                  <AudioButton text={primary?.simplified || hanzi} pinyin={primary?.pinyin} />
                   <AddToListButton simplified={primary?.simplified || hanzi} />
                   {isAdmin && <button className="card-dl-btn" onClick={downloadCard} disabled={cardLoading} title="Download card">{cardLoading ? '…' : '↓ Card'}</button>}
                 {isAdmin && <button className="card-dl-btn" onClick={setWordOfDay} disabled={wodStatus === 'saving'} title="Set as Word of Day">{wodStatus === 'saving' ? '…' : wodStatus === 'done' ? '✓ Set!' : wodStatus === 'error' ? '✗ Error' : '📅 WoD'}</button>}

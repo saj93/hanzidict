@@ -230,7 +230,7 @@ export default function LearnSessionPage() {
             <div className="fc-face fc-front">
               <div className="fc-char">{displayHanzi(card)}</div>
               <div className="fc-front-audio">
-                <AudioButton text={card?.simplified || ''} />
+                <AudioButton text={card?.simplified || ''} pinyin={card?.pinyin} />
               </div>
               {!flipped && (
                 <button className="fc-show-btn" onClick={() => setFlipped(true)}>
@@ -242,7 +242,7 @@ export default function LearnSessionPage() {
               <div className="fc-char fc-char-sm">{displayHanzi(card)}</div>
               <div className="fc-pinyin-row">
                 <div className="fc-pinyin">{convertPinyin(card?.pinyin || '')}</div>
-                <AudioButton text={card?.simplified || ''} />
+                <AudioButton text={card?.simplified || ''} pinyin={card?.pinyin} />
               </div>
               <div className="fc-defs">
                 {defs.slice(0, 3).map((d, i) => (

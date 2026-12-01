@@ -402,7 +402,7 @@ export default function HskFlashcardsPage() {
               {card?.is_new && <span className="fc-new-badge">New</span>}
               <div className="fc-char">{displayHanzi(card)}</div>
               <div className="fc-front-audio">
-                <AudioButton text={card?.simplified || ''} />
+                <AudioButton text={card?.simplified || ''} pinyin={currentPinyin} />
               </div>
               {!flipped && (
                 <button className="fc-show-btn" onClick={() => setFlipped(true)}>
@@ -421,7 +421,7 @@ export default function HskFlashcardsPage() {
                 {cardPinyins.length > 1 && (
                   <button className="fc-pron-arrow" onClick={() => setPronIdx(i => (i + 1) % cardPinyins.length)}>›</button>
                 )}
-                <AudioButton text={card?.simplified || ''} />
+                <AudioButton text={card?.simplified || ''} pinyin={currentPinyin} />
               </div>
               <div className="fc-defs">
                 {defs.slice(0, 3).map((d, i) => (

@@ -1,15 +1,17 @@
 'use client';
 import { useState } from 'react';
+import { getPronunciationAudio } from '../../lib/pronunciationAudio';
 
 const audioCache = new Map();
 
-async function getAudioUrl(text) {
-  if (audioCache.has(text)) return audioCache.get(text);
-  const response = await fetch('/api/tts?text=' + encodeURIComponent(text));
+async function getAudioUrl(source) {
+  if (source.type === 'recording') return source.url;
+  if (audioCache.has(source.url)) return audioCache.get(source.url);
+  const response = await fetch(source.url);
   if (!response.ok) throw new Error('TTS failed');
   const blob = await response.blob();
   const url = URL.createObjectURL(blob);
-  audioCache.set(text, url);
+  audioCache.set(source.url, url);
   return url;
 }
 
@@ -26,15 +28,17 @@ const SpinnerIcon = () => (
   </svg>
 );
 
-export default function AudioButton({ text }) {
+export default function AudioButton({ text, pinyin }) {
   const [loading, setLoading] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   async function play() {
     if (loading || playing || !text) return;
+    const source = getPronunciationAudio(text, pinyin);
+    if (!source) return;
     setLoading(true);
     try {
-      const url = await getAudioUrl(text);
+      const url = await getAudioUrl(source);
       const audio = new Audio(url);
       audio.onended = () => setPlaying(false);
       audio.onerror = () => setPlaying(false);

@@ -101,7 +101,7 @@ export default function WordOfDay({ wordData: initialData, script }: { wordData:
           <div className="wotd-def">{def}</div>
         </div>
         <div className="wotd-side">
-          <AudioButton text={hanzi} />
+          <AudioButton text={hanzi} pinyin={wordData.pinyin} />
           {isAdmin && wordData.isOverride && (
             <button
               className="card-dl-btn"

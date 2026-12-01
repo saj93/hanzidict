@@ -62,7 +62,7 @@ function VerbRow({ verb }) {
       <span className="verb-hanzi">{verb.simplified}</span>
       <span className="verb-pinyin">{verb.pinyin}</span>
       <span className="verb-audio" onClick={e => e.stopPropagation()}>
-        <AudioButton text={verb.simplified} />
+        <AudioButton text={verb.simplified} pinyin={verb.pinyin} />
       </span>
       <span className="verb-def">{verb.meaning}</span>
     </div>
@@ -84,7 +84,7 @@ function VocabRow({ item }) {
       <span className="verb-hanzi">{item.hanzi}</span>
       <span className="verb-pinyin">{item.pinyin}</span>
       <span className="verb-audio" onClick={e => e.stopPropagation()}>
-        <AudioButton text={item.hanzi} />
+        <AudioButton text={item.hanzi} pinyin={item.pinyin} />
       </span>
       <span className="verb-def">{item.english}</span>
     </div>
@@ -125,7 +125,7 @@ function VerbFlashcards({ cards, onDone }) {
           <div className={`fc-card-inner${flipped ? ' flipped' : ''}`}>
             <div className="fc-face fc-front">
               <div className="fc-char">{card.simplified}</div>
-              <div className="fc-front-audio"><AudioButton text={card.simplified} /></div>
+              <div className="fc-front-audio"><AudioButton text={card.simplified} pinyin={card.pinyin} /></div>
               {!flipped && (
                 <button className="fc-show-btn" onClick={() => setFlipped(true)}>
                   Show answer
@@ -136,7 +136,7 @@ function VerbFlashcards({ cards, onDone }) {
               <div className="fc-char fc-char-sm">{card.simplified}</div>
               <div className="fc-pinyin-row">
                 <div className="fc-pinyin">{card.pinyin}</div>
-                <AudioButton text={card.simplified} />
+                <AudioButton text={card.simplified} pinyin={card.pinyin} />
               </div>
               <div className="fc-defs">
                 <div className="fc-def-row">

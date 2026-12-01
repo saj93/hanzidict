@@ -89,7 +89,7 @@ export default function CharPopover({ char, anchorRect, onClose }) {
                 </span>
               )}
             </div>
-            <AudioButton text={char} />
+            <AudioButton text={char} pinyin={data.pinyin} />
           </div>
 
           {defs.length > 0 && (

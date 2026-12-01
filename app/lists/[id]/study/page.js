@@ -157,7 +157,7 @@ export default function ListStudyPage() {
               <div className="fc-hanzi">{displayHanzi(card)}</div>
               <div className="fc-pinyin">{convertPinyin(card?.pinyin ?? '')}</div>
               <div className="fc-back-row">
-                <AudioButton text={card?.simplified ?? ''} />
+                <AudioButton text={card?.simplified ?? ''} pinyin={card?.pinyin} />
               </div>
               <div className="fc-defs">
                 {(card?.definitions ?? '').split(' | ')

@@ -93,7 +93,7 @@ function VerbRow({ verb, toTraditional, onClick }) {
       <span className="verb-hanzi">{hanzi}</span>
       <span className="verb-pinyin">{verb.pinyin}</span>
       <span className="verb-audio" onClick={e => e.stopPropagation()}>
-        <AudioButton text={verb.simplified} />
+        <AudioButton text={verb.simplified} pinyin={verb.pinyin} />
       </span>
       <span className="verb-def">{verb.meaning}</span>
     </div>

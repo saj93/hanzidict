@@ -82,7 +82,7 @@ function WordRow({ word, onNavigate }) {
       >
         <span className="wl-hanzi">{hanziDisplay}</span>
         <span className="wl-audio" onClick={e => e.stopPropagation()}>
-          <AudioButton text={word.s} />
+          <AudioButton text={word.s} pinyin={word.py} />
         </span>
         <span className="wl-pinyin">{pinyinDisplay}</span>
         <span className="wl-def">{word.en}</span>

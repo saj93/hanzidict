@@ -133,7 +133,7 @@ export default function TonePractice() {
           {comparing && <div className="tone-compare" aria-label="Compare the four tones">{getToneVariants(feedback.question.syllable).map(c => <button key={c.tone} disabled={playing || transitioning} onClick={() => play(c, false)} aria-label={`Hear ${c.pinyin}, tone ${c.tone}`}>{c.pinyin} <span aria-hidden="true">▷</span></button>)}</div>}
         </> : !error && <p className="tone-waiting">The character, pinyin and meaning appear after your answer.</p>}
       </div>
-      <p className="tone-footnote">{TONE_CLIP_COUNT} sounds · Dictionary tones · Synthetic audio</p>
+      <p className="tone-footnote">{TONE_CLIP_COUNT} sounds · Dictionary tones · Recorded by <a href="https://github.com/hugolpz/audio-cmn">Chen Wang (audio-cmn)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
     </section>
   </main>;
 }

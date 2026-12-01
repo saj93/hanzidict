@@ -167,7 +167,7 @@ export default function TonesPage() {
                 <div className="tone-char-row">
                   <span className="tone-char">{t.char}</span>
                   <span className="tone-meaning">{t.meaning}</span>
-                  <AudioButton text={t.audio} />
+                  <AudioButton text={t.audio} pinyin={t.pinyin} />
                 </div>
                 <p className="tone-desc">{t.desc}</p>
               </div>
@@ -190,7 +190,7 @@ export default function TonesPage() {
                       <TonedPinyin pinyin={pair.a.pinyin} tone={typeof pair.a.tone === 'number' ? pair.a.tone : 0} />
                     </div>
                     <div className="tone-pair-meaning">{pair.a.meaning}</div>
-                    <AudioButton text={pair.a.audio} />
+                    <AudioButton text={pair.a.audio} pinyin={pair.a.pinyin} />
                   </div>
                   <div className="tone-pair-vs">vs</div>
                   <div className="tone-pair-item">
@@ -199,7 +199,7 @@ export default function TonesPage() {
                       <TonedPinyin pinyin={pair.b.pinyin} tone={typeof pair.b.tone === 'number' ? pair.b.tone : 0} />
                     </div>
                     <div className="tone-pair-meaning">{pair.b.meaning}</div>
-                    <AudioButton text={pair.b.audio} />
+                    <AudioButton text={pair.b.audio} pinyin={pair.b.pinyin} />
                   </div>
                 </div>
                 <p className="tone-pair-note">{pair.note}</p>
@@ -223,7 +223,6 @@ export default function TonesPage() {
               <div className="sandhi-hanzi">你好</div>
               <div className="sandhi-pinyin">nǐ hǎo</div>
               <div className="sandhi-note">Both marked as third tone</div>
-              <AudioButton text="你好" />
             </div>
             <div className="sandhi-arrow">→</div>
             <div className="sandhi-item">
