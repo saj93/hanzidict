@@ -663,15 +663,6 @@ footer:not(.site-footer) {
   padding: 14px 32px;
   display: flex; justify-content: space-between; align-items: center;
 }
-:is(.audio-credit, .tone-footnote) a {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-}
-:is(.audio-credit, .tone-footnote) a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
 
 /* ── Newsletter ── */
 .nl-section {

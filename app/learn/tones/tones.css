@@ -31,6 +31,8 @@
 .tone-waiting, .tone-error { font-size: 12px; text-align: center; line-height: 1.6; margin: 10px 0; }
 .tone-waiting { color: var(--fg2); }
 .tone-footnote { color: var(--fg2); font-size: 12px; text-align: center; margin: 10px 0 0; line-height: 1.5; }
+.tone-footnote a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.16em; }
+.tone-page .tone-footnote a:focus-visible { outline-color: currentColor; }
 @media (max-width: 600px) {
   .tone-page { padding: 16px 18px 12px; }
   .tone-heading { margin-top: 10px; }
