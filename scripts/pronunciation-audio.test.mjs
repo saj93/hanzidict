@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { EXTRA_NATIVE_READINGS, getPronunciationAudio } from '../lib/pronunciationAudio.js';
 import { getNativePronunciationUrl, pickDailyEntry } from '../lib/nativePronunciation.js';
+import { getMandarinSpeech } from '../lib/mandarinSpeech.js';
 import { GET as getPronunciation } from '../app/api/tts/route.js';
 
 test('a known single-character reading uses its native tone recording', () => {
@@ -117,6 +118,31 @@ test('the cloudy entry labels its joined human syllables', () => {
   assert.equal(getNativePronunciationUrl('多云', 'duo4 yun2'), null);
   assert.equal(getPronunciationAudio('多云', 'duo1 yun2').label, 'Hear recorded syllables');
   assert.equal(readFileSync(new URL('../public' + path, import.meta.url)).toString('ascii', 0, 4), 'RIFF');
+});
+
+test('word pages use all recorded syllables when a whole-word recording is missing', async t => {
+  const source = getPronunciationAudio('好学', 'hao4 xue2', true);
+  const url = new URL(source.url, 'https://hanzidict.test');
+  assert.equal(url.searchParams.get('fallback'), 'word');
+  const upstream = t.mock.method(globalThis, 'fetch', () => { throw new Error('Unexpected upstream fetch'); });
+  const response = await getPronunciation(new Request(url));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('X-Pronunciation-Source'), 'syllables');
+  assert.deepEqual((await response.json()).clips.map(clip => new URL(clip).pathname.split('/').at(-1)), [
+    'cmn-hao4.mp3', 'cmn-xue2.mp3',
+  ]);
+  assert.equal(upstream.mock.callCount(), 0);
+});
+
+test('synthesized fallback sends the selected Mandarin tones to the fixed fallback voice', async t => {
+  const audio = new Uint8Array([0xff, 0xfb, 0x14]);
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(new URL(url).hostname, 'eastus.tts.speech.microsoft.com');
+    assert.match(options.body, /name="zh-CN-XiaochenNeural"/);
+    assert.match(options.body, /<phoneme alphabet="sapi" ph="ma 3 ma 5 hu 1 hu 1">马马虎虎<\/phoneme>/);
+    return new Response(audio, { headers: { 'Content-Type': 'audio/mpeg' } });
+  });
+  assert.deepEqual(new Uint8Array(await getMandarinSpeech('马马虎虎', 'ma3 ma5 hu1 hu1', 'test-key')), audio);
 });
 
 test('the tone guide’s additional native examples exist and use different recordings', () => {
