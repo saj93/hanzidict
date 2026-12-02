@@ -35,7 +35,7 @@ export default function AudioButton({ text, pinyin }) {
   const [unavailableUrl, setUnavailableUrl] = useState(null);
   const source = getPronunciationAudio(text, pinyin);
   const unavailable = !!source && unavailableUrl === source.url;
-  const label = unavailable ? 'No human recording available' : 'Hear pronunciation';
+  const label = unavailable ? 'No human recording available' : source?.label ?? 'Hear pronunciation';
 
   async function play() {
     if (loading || playing || unavailable || !source) return;
