@@ -17,13 +17,13 @@ test('native recording depends on the selected reading of a polyphonic character
   assert.equal(getPronunciationAudio('地', 'de5').type, 'service');
   assert.equal(getPronunciationAudio('地', 'di4').type, 'service');
   assert.equal(getPronunciationAudio('薄', 'bao2').url, '/audio/tones/native/cmn-bao2.mp3');
-  assert.equal(getPronunciationAudio('薄', 'bo2').url, '/api/tts?v=9&text=%E8%96%84&pinyin=bo2');
+  assert.equal(getPronunciationAudio('薄', 'bo2').url, '/api/tts?v=10&text=%E8%96%84&pinyin=bo2');
   assert.match(getNativePronunciationUrl('薄', 'bo2'), /syllabs\/cmn-bo2\.mp3$/);
   assert.equal(getNativePronunciationUrl('地', 'de5'), null);
 });
 
 test('isolated readings outside Tone Practice use a matching human syllable recording', () => {
-  assert.equal(getPronunciationAudio('黑', 'hei1').url, '/api/tts?v=9&text=%E9%BB%91&pinyin=hei1');
+  assert.equal(getPronunciationAudio('黑', 'hei1').url, '/api/tts?v=10&text=%E9%BB%91&pinyin=hei1');
   assert.match(getNativePronunciationUrl('黑', 'hei1'), /syllabs\/cmn-hei1\.mp3$/);
   assert.equal(getNativePronunciationUrl('黑', 'hēi'), getNativePronunciationUrl('黑', 'hei1'));
   assert.match(getNativePronunciationUrl('女', 'nu:3'), /syllabs\/cmn-nv3\.mp3$/);
@@ -34,7 +34,7 @@ test('isolated readings outside Tone Practice use a matching human syllable reco
 test('multi-character words pass the displayed reading to the contextual audio service', () => {
   const phrase = '你好';
   assert.deepEqual(getPronunciationAudio(phrase, 'ni3 hao3'), {
-    type: 'service', url: '/api/tts?v=9&text=' + encodeURIComponent(phrase) + '&pinyin=ni3+hao3',
+    type: 'service', url: '/api/tts?v=10&text=' + encodeURIComponent(phrase) + '&pinyin=ni3+hao3',
   });
   assert.equal(getPronunciationAudio('马').type, 'service');
   assert.equal(getPronunciationAudio('  '), null);
@@ -129,9 +129,22 @@ test('word pages use all recorded syllables when a whole-word recording is missi
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('X-Pronunciation-Source'), 'syllables');
   assert.deepEqual((await response.json()).clips.map(clip => new URL(clip).pathname.split('/').at(-1)), [
-    'cmn-hao4.mp3', 'cmn-xue2.mp3',
+    'cmn-hao4.mp3', 'cmn-%E5%AD%A6.mp3',
   ]);
   assert.equal(upstream.mock.callCount(), 0);
+});
+
+test('the clearer xué recording is shared by isolated characters and word fallbacks', async () => {
+  const source = getPronunciationAudio('退学', 'tui4 xue2', true);
+  const response = await getPronunciation(new Request('https://hanzidict.test' + source.url));
+  assert.equal(response.headers.get('X-Pronunciation-Source'), 'syllables');
+  const [tui, xue] = (await response.json()).clips;
+  assert.match(tui, /\/syllabs\/cmn-tui4\.mp3$/);
+  assert.match(xue, /\/hsk\/cmn-%E5%AD%A6\.mp3$/);
+  assert.equal(xue, getNativePronunciationUrl('学', 'xue2'));
+  assert.equal(xue, getNativePronunciationUrl('學', 'xué'));
+  assert.match(getNativePronunciationUrl('自学', 'zi4 xue2'), /\/hsk\/cmn-%E8%87%AA%E5%AD%A6\.mp3$/);
+  assert.match(getNativePronunciationUrl('留学', 'liu2 xue2'), /\/hsk\/cmn-%E7%95%99%E5%AD%A6\.mp3$/);
 });
 
 test('synthesized fallback sends the selected Mandarin tones to the fixed fallback voice', async t => {
