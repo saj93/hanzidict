@@ -1,18 +1,23 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getPronunciationAudio } from '../../lib/pronunciationAudio';
 
 const audioCache = new Map();
 
-async function getPlayback(source) {
+async function getPlayback(source, signal) {
   if (source.type === 'recording') return source;
   if (audioCache.has(source.url)) return audioCache.get(source.url);
-  const response = await fetch(source.url);
+  const response = await fetch(source.url, { signal });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error('Recording unavailable');
   const method = response.headers.get('X-Pronunciation-Source');
+  if (method !== 'syllables' && !response.headers.get('Content-Type')?.startsWith('audio/')) {
+    throw new Error('Invalid audio response');
+  }
+  const blob = method === 'syllables' ? null : await response.blob();
+  if (blob?.size === 0) throw new Error('Empty audio response');
   const playback = method === 'syllables' ? await response.json() : {
-    url: URL.createObjectURL(await response.blob()),
+    url: URL.createObjectURL(blob),
     label: method === 'synthesized' ? 'Hear synthesized pronunciation' : source.label,
   };
   audioCache.set(source.url, playback);
@@ -63,36 +68,75 @@ const SpinnerIcon = () => (
   </svg>
 );
 
-export default function AudioButton({ text, pinyin, wordPage = false }) {
+export default function AudioButton({ text, pinyin, wordPage = false, lesson = false }) {
   const [loading, setLoading] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [unavailableUrl, setUnavailableUrl] = useState(null);
   const [lastPlayback, setLastPlayback] = useState(null);
-  const source = getPronunciationAudio(text, pinyin, wordPage);
+  const [errorUrl, setErrorUrl] = useState(null);
+  const active = useRef(null);
+  const source = getPronunciationAudio(text, pinyin, wordPage, lesson);
+  const sourceUrl = source?.url;
+  useEffect(() => {
+    setLoading(false);
+    setPlaying(false);
+    return () => {
+      const current = active.current;
+      active.current = null;
+      current?.controller.abort();
+      current?.audio?.pause();
+      if (current?.context && current.context.state !== 'closed') void current.context.close().catch(() => {});
+    };
+  }, [sourceUrl]);
   const unavailable = !!source && unavailableUrl === source.url;
   const resultLabel = lastPlayback?.url === source?.url ? lastPlayback?.label : null;
-  const label = unavailable ? 'No human recording available' : resultLabel ?? source?.label ?? 'Hear pronunciation';
+  const failed = errorUrl === sourceUrl;
+  const label = failed ? 'Pronunciation unavailable. Try again' : unavailable ? 'No human recording available' : resultLabel ?? source?.label ?? 'Hear pronunciation';
 
   async function play() {
-    if (loading || playing || unavailable || !source) return;
+    if (active.current || loading || playing || unavailable || !source) return;
     setLoading(true);
+    setErrorUrl(null);
+    const current = { controller: new AbortController(), audio: null, context: null };
+    active.current = current;
+    const signal = AbortSignal.any([current.controller.signal, AbortSignal.timeout(15000)]);
     let context;
     const finish = () => {
+      if (active.current !== current) return;
+      active.current = null;
       if (context && context.state !== 'closed') void context.close().catch(() => {});
       setLoading(false);
       setPlaying(false);
     };
     try {
       const AudioContext = window.AudioContext ?? window.webkitAudioContext;
-      if (wordPage && source.type === 'service' && AudioContext) {
+      if ((lesson || (wordPage && source.type === 'service')) && AudioContext) {
         context = new AudioContext();
+        current.context = context;
+        // Unlock audio during the tap, before any network request (iOS/Safari).
         void context.resume().catch(() => {});
       }
-      const playback = await getPlayback(source);
+      const playback = await getPlayback(source, signal);
+      if (active.current !== current) return;
       if (!playback) {
-        if (wordPage) throw new Error('Pronunciation unavailable');
+        if (wordPage || lesson) throw new Error('Pronunciation unavailable');
         setUnavailableUrl(source.url);
         finish();
+        return;
+      }
+      if (lesson && context) {
+        const response = await fetch(playback.url, { signal });
+        if (!response.ok) throw new Error('Recording unavailable');
+        const buffer = await context.decodeAudioData(await response.arrayBuffer());
+        if (active.current !== current) return;
+        const node = context.createBufferSource();
+        node.buffer = buffer;
+        node.connect(context.destination);
+        node.onended = finish;
+        setLastPlayback({ url: source.url, label: playback.label });
+        setLoading(false);
+        setPlaying(true);
+        node.start();
         return;
       }
       if (playback.clips) {
@@ -108,20 +152,27 @@ export default function AudioButton({ text, pinyin, wordPage = false }) {
         context = undefined;
       }
       const audio = new Audio(playback.url);
+      current.audio = audio;
       audio.onended = finish;
-      audio.onerror = finish;
+      audio.onerror = () => { setErrorUrl(source.url); finish(); };
       setLastPlayback({ url: source.url, label: playback.label });
       setLoading(false);
       setPlaying(true);
       await audio.play();
     } catch {
+      if (active.current !== current) return;
+      // Bad/expired responses must not poison subsequent manual retries.
+      audioCache.delete(source.url);
+      setErrorUrl(source.url);
       setLastPlayback({ url: source.url, label: 'Pronunciation unavailable. Try again' });
       finish();
     }
   }
 
   return (
+    <>
     <button
+      type="button"
       className={`speak-btn${loading ? ' loading' : playing ? ' speaking' : ''}`}
       onClick={play}
       disabled={loading || unavailable}
@@ -130,5 +181,7 @@ export default function AudioButton({ text, pinyin, wordPage = false }) {
     >
       {unavailable ? '—' : loading ? <SpinnerIcon /> : <SpeakerIcon />}
     </button>
+      {failed && <span role="status" style={{ fontSize: 12, color: 'var(--fg3)' }}>Audio unavailable. Try again.</span>}
+    </>
   );
 }

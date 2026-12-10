@@ -76,7 +76,7 @@ export function PhraseRow({ phrase }) {
         </div>
       </div>
       <div className="pb-phrase-audio">
-        <AudioButton text={phrase.hanzi} pinyin={phrase.pinyin} />
+        <AudioButton text={phrase.hanzi} pinyin={phrase.pinyin} lesson />
       </div>
     </div>
   );
